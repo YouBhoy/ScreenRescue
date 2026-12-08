@@ -25,6 +25,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(650) };
     private Settings settings = new();
     private Forms.NotifyIcon? tray;
+    private System.Drawing.Icon? trayIcon;
     private HwndSource? source;
     private bool quitting;
     private bool hotkeyRegistered;
@@ -85,9 +86,10 @@ public partial class MainWindow : Window
             var menu = new Forms.ContextMenuStrip();
             menu.Items.Add("Open settings", null, (_, _) => Dispatcher.Invoke(OpenSettings));
             menu.Items.Add("Pause immediately", null, (_, _) => Dispatcher.Invoke(Pause));
-            menu.Items.Add("Resume saved bounds", null, (_, _) => Dispatcher.Invoke(Resume));
+            menu.Items.Add("Turn on", null, (_, _) => Dispatcher.Invoke(Resume));
             menu.Items.Add("Quit", null, (_, _) => Dispatcher.Invoke(Quit));
-            tray = new Forms.NotifyIcon { Icon = System.Drawing.SystemIcons.Application, Text = "ScreenRescue", ContextMenuStrip = menu, Visible = true };
+            trayIcon = new System.Drawing.Icon(Path.Combine(AppContext.BaseDirectory, "Resources", "ScreenRescue.ico"));
+            tray = new Forms.NotifyIcon { Icon = trayIcon, Text = "ScreenRescue", ContextMenuStrip = menu, Visible = true };
             tray.DoubleClick += (_, _) => Dispatcher.Invoke(OpenSettings);
         }
         catch (Exception ex)
@@ -289,6 +291,7 @@ public partial class MainWindow : Window
         quitting = true; timer.Stop(); rescuer.Reset();
         if (source is not null) { Native.UnregisterHotKey(source.Handle, 1); source.RemoveHook(WindowMessage); }
         if (tray is not null) { tray.Visible = false; tray.ContextMenuStrip?.Dispose(); tray.Dispose(); }
+        trayIcon?.Dispose();
         Close(); Application.Current.Shutdown();
     }
     private void ClearBlackout() { blackout.Hide(); maskLayout = null; }

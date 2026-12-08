@@ -1,5 +1,5 @@
 <Window x:Class="ScreenRescue.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="ScreenRescue" Width="590" Height="740" MinWidth="520" MinHeight="600" WindowStartupLocation="CenterScreen" Background="#F3F5F8">
+ Title="ScreenRescue" Icon="Resources/ScreenRescue.ico" Width="590" Height="740" MinWidth="520" MinHeight="600" WindowStartupLocation="CenterScreen" Background="#F3F5F8">
  <Window.Resources>
   <Style TargetType="Button"><Setter Property="Padding" Value="14,8"/><Setter Property="Margin" Value="0,0,8,0"/></Style>
   <Style TargetType="TextBox"><Setter Property="Padding" Value="8"/><Setter Property="Margin" Value="0,4,12,12"/></Style>
